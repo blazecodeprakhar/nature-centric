@@ -34,7 +34,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 flex justify-between items-center">
         <Link to="/" className="flex items-center">
           <img
-            src="/lovable-uploads/6da6f79e-c098-4c5a-8f56-be48d3f518ae.png"
+            src="/lovable-uploads/Dhoot_logo.png"
             alt="Dhoot Realty"
             className="h-12 md:h-14"
           />
@@ -96,13 +96,13 @@ const Navbar = () => {
             >
               About Us
             </Link>
-            <Link
+            {/* <Link
               to="/properties"
               className="text-gray-800 hover:text-river-600 font-medium transition-colors py-2"
               onClick={() => setIsMenuOpen(false)}
             >
               Properties
-            </Link>
+            </Link> */}
             <Link
               to="/contact"
               className="text-gray-800 hover:text-river-600 font-medium transition-colors py-2"
