@@ -1,5 +1,4 @@
 import { Play } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
 import { 
   Carousel,
   CarouselContent,
@@ -20,98 +19,37 @@ const features = [
   {
     title: "Riverside Living",
     description: "Wake up to the gentle murmur of the Kundalika River. Every plot at Sukoon River Edge offers serene views, riverside bliss, and a space to unwind — naturally.",
-    videoSrc: sampleVideos[0],
-    posterSrc: "/images/river-poster.jpg"
+    videoSrc: sampleVideos[0]
   },
   {
     title: "Embrace Nature",
     description: "Surrounded by lush greens, fruit trees, and the melody of birds, Sukoon is not just land — it's your personal nature zone, where biodiversity thrives and calm lives.",
-    videoSrc: sampleVideos[1],
-    posterSrc: "/images/nature-poster.jpg"
+    videoSrc: sampleVideos[1]
   },
   {
     title: "Own Farmland",
     description: "Get back to your roots with fertile farmland that's perfect for weekend farming or long-term investment. From mangoes to marigolds — plant, grow, and harvest your joy.",
-    videoSrc: sampleVideos[2],
-    posterSrc: "/images/farmland-poster.jpg"
+    videoSrc: sampleVideos[2]
   },
   {
     title: "Build Your Dream Villa",
     description: "Whether it's a cozy weekend nest or a modern farmhouse, you can build the villa you've always dreamed of. With space, views, and soul — it's all yours.",
-    videoSrc: sampleVideos[3],
-    posterSrc: "/images/villa-poster.jpg"
+    videoSrc: sampleVideos[3]
   }
 ];
 
-const FeatureCard = ({ 
-  title, 
-  description, 
-  videoSrc, 
-  posterSrc 
-}: { 
-  title: string; 
-  description: string; 
-  videoSrc: string;
-  posterSrc: string;
-}) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isInView, setIsInView] = useState(false);
-
-  useEffect(() => {
-    const options = {
-      root: null,
-      rootMargin: '50px',
-      threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, options);
-
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
-    }
-
-    return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current);
-      }
-    };
-  }, []);
-
+const FeatureCard = ({ title, description, videoSrc }: { title: string; description: string; videoSrc: string }) => {
   return (
     <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
       <div className="relative h-[650px] w-full overflow-hidden rounded-2xl">
-        {/* Poster Image (shown until video loads) */}
-        <div 
-          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${
-            isInView ? 'opacity-0' : 'opacity-100'
-          }`}
-          style={{ 
-            backgroundImage: `url('${posterSrc}')`,
-          }}
-        />
-        
-        {/* Video */}
         <video
-          ref={videoRef}
-          className={`w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ${
-            isInView ? 'opacity-100' : 'opacity-0'
-          }`}
+          src={videoSrc}
+          className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
           muted
           loop
-          playsInline
           autoPlay
-          preload="metadata"
-          src={isInView ? videoSrc : ''}
-        />
-        
-        {/* Title Overlay */}
+          playsInline
+        ></video>
         <div className="absolute bottom-6 left-0 right-0 flex justify-center">
           <div className="bg-white/90 px-6 py-2 rounded-full transform transition-all duration-500 group-hover:bg-white group-hover:scale-110 group-hover:shadow-lg">
             <h3 className="text-lg font-semibold text-gray-800 font-playfair group-hover:text-green-700">{title}</h3>
@@ -140,7 +78,6 @@ const Features = () => {
                     title={feature.title}
                     description={feature.description}
                     videoSrc={feature.videoSrc}
-                    posterSrc={feature.posterSrc}
                   />
                 </CarouselItem>
               ))}
@@ -160,7 +97,6 @@ const Features = () => {
               title={feature.title}
               description={feature.description}
               videoSrc={feature.videoSrc}
-              posterSrc={feature.posterSrc}
             />
           ))}
         </div>
