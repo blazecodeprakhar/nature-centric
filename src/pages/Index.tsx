@@ -1,10 +1,10 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Neighborhood from "@/components/Neighborhood";
-import Features from "@/components/Features";
 
-// Lazy load components that are not immediately visible
+// Lazy load all other components
+const Features = lazy(() => import("@/components/Features"));
 const VideoSection = lazy(() => import("@/components/VideoSection"));
 const Flora = lazy(() => import("@/components/Flora"));
 const Birds = lazy(() => import("@/components/Birds"));
@@ -22,6 +22,17 @@ const LoadingFallback = () => (
 );
 
 const Index = () => {
+  const [initialComponentsLoaded, setInitialComponentsLoaded] = useState(false);
+
+  useEffect(() => {
+    // Set a small delay to ensure initial components are rendered
+    const timer = setTimeout(() => {
+      setInitialComponentsLoaded(true);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -32,45 +43,48 @@ const Index = () => {
       
       {/* Extended background section for Neighborhood and Features */}
       <div className="relative bg-[#D3E4FD] mt-[150px]">
-        {/* The semicircle background merged with extended background */}
         <div className="absolute w-full -top-[150px] left-0 right-0">
-          {/* Top semicircle part */}
           <div className="w-full h-[300px] rounded-t-[50%] bg-[#D3E4FD]"></div>
-          {/* bg-nature-50 */}
         </div>
         
-        {/* Content positioned on top of the background */}
         <div className="relative z-10">
           <Neighborhood />
-          <Features />
+          
+          {/* Features and subsequent components only load after initial components */}
+          {initialComponentsLoaded && (
+            <>
+              <Suspense fallback={<LoadingFallback />}>
+                <Features />
+              </Suspense>
+              
+              <Suspense fallback={<LoadingFallback />}>
+                <VideoSection />
+              </Suspense>
+              <Suspense fallback={<LoadingFallback />}>
+                <Flora />
+              </Suspense>
+              <Suspense fallback={<LoadingFallback />}>
+                <Birds />
+              </Suspense>
+              <Suspense fallback={<LoadingFallback />}>
+                <WaterActivities />
+              </Suspense>
+              <Suspense fallback={<LoadingFallback />}>
+                <Gateway />
+              </Suspense>
+              <Suspense fallback={<LoadingFallback />}>
+                <LocationMap />
+              </Suspense>
+              <Suspense fallback={<LoadingFallback />}>
+                <Contact />
+              </Suspense>
+              <Suspense fallback={<LoadingFallback />}>
+                <Footer />
+              </Suspense>
+            </>
+          )}
         </div>
       </div>
-      
-      {/* Lazy loaded components */}
-      <Suspense fallback={<LoadingFallback />}>
-        <VideoSection />
-      </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <Flora />
-      </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <Birds />
-      </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <WaterActivities />
-      </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <Gateway />
-      </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <LocationMap />
-      </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <Contact />
-      </Suspense>
-      <Suspense fallback={<LoadingFallback />}>
-        <Footer />
-      </Suspense>
     </div>
   );
 };
