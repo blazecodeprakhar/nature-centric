@@ -36,7 +36,7 @@ const Hero = () => {
           <div 
             className="absolute inset-0 bg-cover bg-center"
             style={{ 
-              backgroundImage: "url('/lovable-uploads/hero-poster.jpg')",
+              backgroundImage: "url('/images/hero-poster.jpg')",
               transition: "opacity 0.5s ease-in-out"
             }}
           />
