@@ -1,6 +1,6 @@
 const LocationMap = () => {
   return (
-    <div className="w-full py-20 bg-gradient-to-b from-nature-50 to-white">
+    <div className="w-full py-20 bg-gradient-to-b from-nature-50 to-green-50">
       <div className="container mx-auto px-4">
         <div className="w-full">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6 font-playfair text-center">
