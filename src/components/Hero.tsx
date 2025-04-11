@@ -1,22 +1,62 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowDown } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 
 const Hero = () => {
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [posterLoaded, setPosterLoaded] = useState(false);
+
+  useEffect(() => {
+    // Load low-quality poster image first
+    const poster = new Image();
+    poster.src = "/images/hero-poster.jpg";
+    poster.onload = () => setPosterLoaded(true);
+
+    // Start loading video after poster is shown
+    if (videoRef.current) {
+      videoRef.current.addEventListener('loadeddata', () => {
+        setIsVideoLoaded(true);
+      });
+
+      // Dynamically set source to start loading video
+      const source = document.createElement('source');
+      source.src = "/videos/hero.mp4";
+      source.type = "video/mp4";
+      videoRef.current.appendChild(source);
+    }
+  }, []);
+
   return (
     <div className="relative h-screen w-full overflow-hidden flex flex-col">
       {/* Hero Background Video */}
       <div className="absolute inset-0 z-0">
+        {/* Poster image (shown until video loads) */}
+        {posterLoaded && !isVideoLoaded && (
+          <div 
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ 
+              backgroundImage: "url('/lovable-uploads/hero-poster.jpg')",
+              transition: "opacity 0.5s ease-in-out"
+            }}
+          />
+        )}
+        
+        {/* Video */}
         <video
-          className="w-full h-full object-cover"
+          ref={videoRef}
+          className={`w-full h-full object-cover transition-opacity duration-1000 ${
+            isVideoLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
           autoPlay
           muted
           loop
           playsInline
-        >
-          <source src="/videos/hero.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div className="absolute inset-0 bg-black/40"></div>
+          preload="metadata"
+        />
+        
+        {/* Overlay */}
+        <div className={`absolute inset-0 ${isVideoLoaded ? 'bg-black/40' : 'bg-black/60'} transition-colors duration-1000`}></div>
       </div>
       
       {/* Hero Content */}
