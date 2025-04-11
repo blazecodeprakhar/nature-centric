@@ -9,6 +9,7 @@ import WaterActivities from "@/components/WaterActivities";
 import Gateway from "@/components/Gateway";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import LocationMap from "@/components/LocationMap";
 
 const Index = () => {
   return (
@@ -41,6 +42,7 @@ const Index = () => {
       <Birds />
       <WaterActivities />
       <Gateway />
+      <LocationMap />
       <Contact />
       <Footer />
     </div>
