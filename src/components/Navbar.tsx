@@ -27,7 +27,7 @@ const Navbar = () => {
     <header
       className={`fixed w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-white/95 backdrop-blur-sm shadow-sm py-3"
+          ? "bg-white/95 backdrop-blur-sm shadow-sm py-0.3"
           : "bg-transparent py-5"
       }`}
     >
@@ -36,7 +36,7 @@ const Navbar = () => {
           <img
             src="/lovable-uploads/Dhoot_logo.png"
             alt="Dhoot Realty"
-            className="h-12 md:h-14"
+            className="h-16 md:h-20"
           />
         </Link>
 
