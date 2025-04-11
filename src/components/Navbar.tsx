@@ -49,6 +49,18 @@ const Navbar = () => {
             Home
           </Link>
           <Link
+            to="#"
+            className="text-gray-900 hover:text-river-600 font-medium transition-colors"
+          >
+            Farm Plot
+          </Link>
+          <Link
+            to="#"
+            className="text-gray-900 hover:text-river-600 font-medium transition-colors"
+          >
+            Villa Plot
+          </Link>
+          <Link
             to="/about"
             className="text-gray-900 hover:text-river-600 font-medium transition-colors"
           >
