@@ -1,25 +1,54 @@
-
 import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
 
 const VideoSection = () => {
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const options = {
+      root: null,
+      rootMargin: '50px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && videoRef.current) {
+          videoRef.current.src = "/videos/hero.mp4";
+          setIsVideoLoaded(true);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, options);
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
+
+    return () => {
+      if (videoRef.current) {
+        observer.unobserve(videoRef.current);
+      }
+    };
+  }, []);
+
   return (
     <section className="py-20 text-white relative overflow-hidden min-h-[500px] flex items-center">
       {/* Background Video */}
       <div className="absolute inset-0 z-0">
         <video
-          className="w-full h-full object-cover"
+          ref={videoRef}
+          className={`w-full h-full object-cover transition-opacity duration-1000 ${
+            isVideoLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
           autoPlay
           muted
           loop
           playsInline
-        >
-          <source
-            src="/videos/hero.mp4"
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
-        <div className="absolute inset-0 bg-black/60"></div>
+          preload="metadata"
+        />
+        <div className={`absolute inset-0 ${isVideoLoaded ? 'bg-black/60' : 'bg-gray-900'}`}></div>
       </div>
       
       {/* Content */}
