@@ -1,0 +1,26 @@
+Analyzed media assets for river rafting image generation:
+
+Photos:
+- hero-poster.jpg: Likely a scenic, bright, and inviting hero image (used as a poster for the hero video background).
+
+Videos:
+- River.mp4: Likely features flowing river scenes, possibly with gentle rapids and lush greenery.
+- Nature.mp4: Likely showcases natural landscapes, trees, and serene environments.
+- Villa.mp4: Likely displays modern villas or housing near nature.
+- about_hero.mp4: Possibly a promotional or overview video about the project.
+- farmland.mp4: Likely presents farmland, crops, and rural scenery.
+- hero.mp4: Main hero background video, probably featuring the river, landscape, and overall ambiance.
+
+Color Palette & Style (from media and site):
+- Soft blues, greens, and whites dominate.
+- Clean, bright, and modern with a focus on nature and tranquility.
+- Videos emphasize gentle movement, natural beauty, and an inviting atmosphere.
+
+River Rafting Image Generation Guidance:
+- Use a photorealistic or digital illustration style to match the inviting, modern aesthetic.
+- Depict a clear, gently flowing river with some rapids, surrounded by lush green foliage and distant hills.
+- Include a raft with people in colorful life jackets, paddling and smiling, to convey adventure and joy.
+- Ensure the lighting is bright and the mood is uplifting, matching the rest of the site and media.
+- Avoid harsh or muted tones; prioritize clarity, vibrancy, and a welcoming feel.
+
+This analysis will be used to guide the generation of a river rafting image that fits seamlessly into the project's visual language.

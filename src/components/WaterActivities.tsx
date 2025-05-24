@@ -43,22 +43,24 @@ const activities = [
   }
 ];
 
-const ActivityCard = ({ name, icon, description, imageSrc }: { name: string; icon: React.ReactNode; description: string; imageSrc: string }) => {
+const ActivityCard = ({ name, description, imageSrc }: { name: string; description: string; imageSrc: string }) => {
   return (
-    <div className="group bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
-      <div className="relative h-60 bg-gray-200 overflow-hidden">
-        <img
-          src={imageSrc}
-          alt={name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          {icon}
-        </div>
-      </div>
-      <div className="p-6 flex-1 flex flex-col">
-        <h3 className="text-2xl font-bold text-gray-800 mb-3 font-playfair">{name}</h3>
-        <p className="text-gray-600 flex-1">{description}</p>
+    <div
+      className="relative rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 h-[28rem] w-full flex flex-col justify-end group"
+      style={{ minHeight: '28rem' }}
+    >
+      {/* Background image */}
+      <img
+        src={imageSrc}
+        alt={name}
+        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 z-0"
+      />
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent z-10" />
+      {/* Text content */}
+      <div className="relative z-20 p-6 text-left">
+        <h3 className="text-2xl font-bold text-white mb-2 font-playfair drop-shadow-lg">{name}</h3>
+        <p className="text-white text-base drop-shadow-md line-clamp-2">{description}</p>
       </div>
     </div>
   );
@@ -66,7 +68,7 @@ const ActivityCard = ({ name, icon, description, imageSrc }: { name: string; ico
 
 const WaterActivities = () => {
   return (
-    <section className="py-20 bg-blue-50">
+    <section className="py-20 bg-white ">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6 font-playfair">
@@ -82,7 +84,6 @@ const WaterActivities = () => {
                 <CarouselItem key={index} className="pl-4">
                   <ActivityCard
                     name={activity.name}
-                    icon={activity.icon}
                     description={activity.description}
                     imageSrc={activity.imageSrc}
                   />
@@ -96,13 +97,12 @@ const WaterActivities = () => {
           </Carousel>
         </div>
         
-        {/* Desktop view: Grid */}
-        <div className="hidden md:grid md:grid-cols-4 gap-6">
+        {/* Desktop view: Grid - 4 cards in one line */}
+        <div className="hidden md:grid md:grid-cols-4 gap-5 max-w-7xl mx-auto">
           {activities.map((activity, index) => (
             <ActivityCard
               key={index}
               name={activity.name}
-              icon={activity.icon}
               description={activity.description}
               imageSrc={activity.imageSrc}
             />

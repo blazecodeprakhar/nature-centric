@@ -104,7 +104,7 @@ const Contact = () => {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">Phone Number</h3>
-                <p className="text-gray-600">+91 98765 43210</p>
+                <p className="text-gray-600">+91-9823046162</p>
               </div>
             </div>
             
@@ -132,7 +132,6 @@ const Contact = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="John Doe"
                     required
                     className="w-full border-green-200 focus:border-green-500 focus:ring-green-500"
                     disabled={isLoading}
@@ -149,7 +148,6 @@ const Contact = () => {
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="john@example.com"
                     required
                     className="w-full border-green-200 focus:border-green-500 focus:ring-green-500"
                     disabled={isLoading}
@@ -166,7 +164,6 @@ const Contact = () => {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+91 98765 43210"
                   className="w-full border-green-200 focus:border-green-500 focus:ring-green-500"
                   disabled={isLoading}
                 />

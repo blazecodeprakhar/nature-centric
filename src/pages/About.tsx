@@ -12,17 +12,15 @@ const About = () => {
       
       {/* Hero Section */}
       <section className="relative pt-24 pb-16 bg-gradient-to-b from-green-50 to-white overflow-hidden">
-        {/* Background Video */}
-        <div className="absolute inset-0 overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            className="w-full h-full object-cover"
-          >
-            <source src="/videos/about_hero.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: 'url("/images/abhero.jpg")',
+            backgroundAttachment: 'fixed'
+          }}
+        >
+          <div className="absolute inset-0 bg-black/40"></div>
         </div>
 
         {/* Hero Content - REPLACED with content from Hero.tsx */}

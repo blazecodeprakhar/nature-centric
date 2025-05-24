@@ -19,13 +19,11 @@ const Gateway = () => {
             The Gateway of Grand Possibilities
           </h2>
           <p className="text-lg mb-8">
-            Sukoon River Edge redefines the essence of nature, tranquility, and investment excellence.
-            Nestled on the serene banks of the Kundalika River, in Village Balhe, this thoughtfully 
-            planned farmland community brings together scenic beauty and smart connectivity — making it 
-            one of Maharashtra's most promising destinations.
+          Sukoon River Edge is a 64-acre riverside farmland community along the Kundalika River in Village Balhe.
+          With clear-title plots, lush landscapes, and easy access from Mumbai and Pune, it offers the perfect blend of nature, peace, and smart investment.
           </p>
           <p className="text-xl font-medium mb-8 italic">
-            "Brigade Gateway at Neopolis makes for an ideal lifestyle in a stellar location"
+            "Build your villa, grow your greens, and experience life in its purest form."
           </p>
           <Button 
             className="bg-river-600 hover:bg-river-700 text-white px-8 py-6 text-lg rounded-md"

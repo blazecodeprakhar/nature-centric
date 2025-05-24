@@ -58,26 +58,38 @@ const Index = () => {
               </Suspense>
               
               <Suspense fallback={<LoadingFallback />}>
-                <VideoSection />
+                <Gateway />
               </Suspense>
+
               <Suspense fallback={<LoadingFallback />}>
                 <Flora />
               </Suspense>
+
+
               <Suspense fallback={<LoadingFallback />}>
                 <Birds />
               </Suspense>
+
+
+              <Suspense fallback={<LoadingFallback />}>
+              <VideoSection />
+              </Suspense>
+
+
               <Suspense fallback={<LoadingFallback />}>
                 <WaterActivities />
               </Suspense>
-              <Suspense fallback={<LoadingFallback />}>
-                <Gateway />
-              </Suspense>
+              
               <Suspense fallback={<LoadingFallback />}>
                 <LocationMap />
               </Suspense>
+
+
               <Suspense fallback={<LoadingFallback />}>
                 <Contact />
               </Suspense>
+              
+
               <Suspense fallback={<LoadingFallback />}>
                 <Footer />
               </Suspense>
