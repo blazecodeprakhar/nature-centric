@@ -4,81 +4,64 @@ import { useRef, useEffect, useState } from "react";
 export default function TestimonialsSection() {
   const testimonials = [
     {
-      text: "The team at Prudent Finance made my home loan process incredibly smooth. Their expert guidance and quick processing helped me secure my dream home faster than I expected.",
-      name: "Rajesh Kumar",
-      role: "Home Loan Customer",
+      text: "Sukoon River Edge really feels like home. The quiet by the Kundalika River is just perfect. It's my favorite getaway from the city, and my whole family loves coming here on weekends.",
+      name: "Sanjay Kulkarni",
       avatar: "https://randomuser.me/api/portraits/men/77.jpg",
       rating: 5
     },
     {
-      text: "I needed urgent funds for my business expansion, and Prudent Finance delivered beyond my expectations. Competitive rates and minimal paperwork made all the difference.",
-      name: "Priya Sharma",
-      role: "Business Loan Customer",
+      text: "Having my own little farm at Sukoon was always a dream. Planting mangoes and breathing in the fresh air makes me feel so calm. It's a great buy for anyone who loves nature!",
+      name: "Anjali Deshmukh",
       avatar: "https://randomuser.me/api/portraits/women/37.jpg",
       rating: 5
     },
     {
-      text: "The transparency in the loan process was refreshing. No hidden charges, clear terms, and excellent customer service made financing my new car a pleasant experience.",
-      name: "Amit Patel",
-      role: "Auto Loan Customer",
+      text: "We wanted a peaceful spot, and Sukoon was even better than we hoped. Being able to go boating and fishing in the river makes it extra special. I'd definitely tell others about it!",
+      name: "Rajesh Patil",
       avatar: "https://randomuser.me/api/portraits/men/67.jpg",
       rating: 4.5
     },
     {
-      text: "Getting a business loan used to be a headache, but this platform made it incredibly simple! Within 24 hours, my loan was approved, and I received the funds in my account. Thanks to their quick process, my business expansion became a reality!",
-      name: "Rahul Sharma",
-      role: "Small Business Owner",
+      text: "The clear property papers and how easy it is to get here from Mumbai made Sukoon an easy choice for us. It's a smart move for the future, plus we get to enjoy nature.",
+      name: "Amit Shinde",
       avatar: "https://randomuser.me/api/portraits/men/12.jpg",
       rating: 5
     },
     {
-      text: "I got my car loan approved in just 48 hours! The interest rates were competitive, and the repayment options were flexible. Thank you, Prudent Loan Services, for making my dream of owning a car a reality!",
-      name: "Rahul Sharma",
-      role: "Mumbai",
-      avatar: "https://randomuser.me/api/portraits/men/13.jpg",
+      text: "The people here are great, and being surrounded by nature is so calming. It's a place where you can truly relax and feel connected to the outdoors. So glad we found Sukoon",
+      name: "Vikram Raut",
+      avatar: "https://randomuser.me/api/portraits/men/58.jpg",
       rating: 5
     },
     {
-      text: "I refinanced my home loan with Prudent Loan Services, and it was the best financial decision. My EMIs are now lower, and I'm saving a lot on interest. The process was transparent and hassle-free.",
-      name: "Anjali Verma",
-      role: "Delhi",
+      text: "This place is just beautiful, it takes your breath away. Waking up to birds singing and seeing the river is pure happiness. It's more than just land, it's our own little piece of heaven.",
+      name: "Priya Joshi",
       avatar: "https://randomuser.me/api/portraits/women/15.jpg",
       rating: 5
     },
     {
-      text: "The support team was always available to answer my queries. I never felt lost during the loan process, and the documentation was minimal.",
-      name: "Suresh Gupta",
-      role: "Personal Loan Customer",
-      avatar: "https://randomuser.me/api/portraits/men/65.jpg",
+      text: "I love birds, and I'm so happy with all the different kinds here. I see peacocks and kingfishers all the time. Sukoon River Edge is a truly peaceful place for nature and animals.",
+      name: "Meena Jadhav",
+      avatar: "https://randomuser.me/api/portraits/women/84.jpg",
       rating: 4.5
     },
     {
-      text: "Very professional and transparent service. I got my mutual fund investment queries resolved quickly and started investing with confidence.",
-      name: "Pooja Mehta",
-      role: "Mutual Fund Investor",
+      text: "Building our dream house here was easy. The green trees and the river make everything look perfect. It feels like we're on vacation all the time now.",
+      name: "Nisha Gokhale",
       avatar: "https://randomuser.me/api/portraits/women/22.jpg",
       rating: 5
     },
     {
-      text: "They helped me prepare my CMA data for my business loan proposal. The attention to detail and personalized advice made a huge difference.",
-      name: "Vikram Singh",
-      role: "Entrepreneur",
+      text: "The many different kinds of trees, especially the fruit trees, are wonderful. It feels like living in an orchard. Sukoon River Edge is a great mix of natural beauty and a good investment.",
+      name: "Ganesh Gaikwad",
       avatar: "https://randomuser.me/api/portraits/men/38.jpg",
       rating: 4
     },
     {
-      text: "I was worried about hidden charges, but everything was explained upfront. The team is honest and genuinely cares about customers.",
-      name: "Neha Agarwal",
-      role: "Car Loan Customer",
+      text: "From gardening to just chilling by the river, Sukoon offers so much to do. It's an amazing spot for families to spend good time together, away from the busy city. So peaceful.",
+      name: "Smita Chavan",
       avatar: "https://randomuser.me/api/portraits/women/31.jpg",
       rating: 4.5
-    },
-    {
-      text: "Their online process is so easy! I applied for a personal loan from my phone and got approval the same day.",
-      name: "Amit Joshi",
-      role: "Personal Loan Customer",
-      avatar: "https://randomuser.me/api/portraits/men/41.jpg",
-      rating: 5
     }
   ];
 
@@ -236,7 +219,6 @@ export default function TestimonialsSection() {
                   key={index}
                   text={testimonial.text}
                   name={testimonial.name}
-                  role={testimonial.role}
                   avatar={testimonial.avatar}
                   rating={testimonial.rating}
                 />
@@ -269,12 +251,11 @@ export default function TestimonialsSection() {
 interface TestimonialCardProps {
   text: string;
   name: string;
-  role: string;
   avatar: string;
   rating: number;
 }
 
-function TestimonialCard({ text, name, role, avatar, rating }: TestimonialCardProps) {
+function TestimonialCard({ text, name, avatar, rating }: TestimonialCardProps) {
   // Generate star rating based on the rating value
   const renderStars = () => {
     const stars = [];
@@ -304,7 +285,7 @@ function TestimonialCard({ text, name, role, avatar, rating }: TestimonialCardPr
         </div>
         <div>
           <span className="font-semibold text-neutral-800 text-xs">{name}</span>
-          <span className="block text-xs text-neutral-500">{role}</span>
+
         </div>
       </div>
     </div>
