@@ -50,51 +50,39 @@ const Index = () => {
         <div className="relative z-10">
           <Neighborhood />
           
-          {/* Features and subsequent components only load after initial components */}
-          {initialComponentsLoaded && (
-            <>
-              <Suspense fallback={<LoadingFallback />}>
-                <Features />
-              </Suspense>
-              
-              <Suspense fallback={<LoadingFallback />}>
-                <Gateway />
-              </Suspense>
+          {/* Load all components immediately */}
+          <Suspense fallback={<LoadingFallback />}>
+            <Features />
+          </Suspense>
+          
+          <Suspense fallback={<LoadingFallback />}>
+            <Gateway />
+          </Suspense>
 
-              <Suspense fallback={<LoadingFallback />}>
-                <Flora />
-              </Suspense>
+          <Suspense fallback={<LoadingFallback />}>
+            <Flora />
+          </Suspense>
 
+          <Suspense fallback={<LoadingFallback />}>
+            <VideoSection />
+          </Suspense>
 
-              <Suspense fallback={<LoadingFallback />}>
-                <Birds />
-              </Suspense>
-
-
-              <Suspense fallback={<LoadingFallback />}>
-              <VideoSection />
-              </Suspense>
-
-
-              <Suspense fallback={<LoadingFallback />}>
-                <WaterActivities />
-              </Suspense>
-              
-              <Suspense fallback={<LoadingFallback />}>
-                <LocationMap />
-              </Suspense>
+          <Suspense fallback={<LoadingFallback />}>
+            <WaterActivities />
+          </Suspense>
+          
+          <Suspense fallback={<LoadingFallback />}>
+            <LocationMap />
+          </Suspense>
 
 
-              <Suspense fallback={<LoadingFallback />}>
-                <Contact />
-              </Suspense>
-              
-
-              <Suspense fallback={<LoadingFallback />}>
-                <Footer />
-              </Suspense>
-            </>
-          )}
+          <Suspense fallback={<LoadingFallback />}>
+            <Contact />
+          </Suspense>
+          
+          <Suspense fallback={<LoadingFallback />}>
+            <Footer />
+          </Suspense>
         </div>
       </div>
     </div>

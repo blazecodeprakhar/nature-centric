@@ -49,6 +49,7 @@ const FeatureCard = ({ title, description, videoSrc }: { title: string; descript
           loop
           autoPlay
           playsInline
+          preload="auto"
         ></video>
         <div className="absolute bottom-6 left-0 right-0 flex justify-center">
           <div className="bg-white/90 px-6 py-2 rounded-full transform transition-all duration-500 group-hover:bg-white group-hover:scale-110 group-hover:shadow-lg">

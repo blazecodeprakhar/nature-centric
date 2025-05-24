@@ -13,41 +13,18 @@ const Hero = () => {
     poster.src = "/images/hero-poster.jpg";
     poster.onload = () => setPosterLoaded(true);
 
-    // Set up Intersection Observer to load video when in viewport
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && videoRef.current) {
-            // Only load video when it's in the viewport
-            const source = document.createElement('source');
-            source.src = "/videos/hero.mp4";
-            source.type = "video/mp4";
-            videoRef.current.appendChild(source);
-            observer.disconnect(); // Stop observing once loaded
-          }
-        });
-      },
-      {
-        rootMargin: '200px', // Trigger when within 200px of viewport
-        threshold: 0.1
-      }
-    );
-
+    // Load video immediately
     if (videoRef.current) {
       videoRef.current.addEventListener('loadeddata', () => {
         setIsVideoLoaded(true);
       });
-      
-      // Start observing the video element
-      observer.observe(videoRef.current);
-    }
 
-    return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current);
-      }
-      observer.disconnect();
-    };
+      // Add video source
+      const source = document.createElement('source');
+      source.src = "/videos/hero.mp4";
+      source.type = "video/mp4";
+      videoRef.current.appendChild(source);
+    }
   }, []);
 
   return (
@@ -75,7 +52,7 @@ const Hero = () => {
           muted
           loop
           playsInline
-          preload="none"
+          preload="auto"
         />
         
         {/* Overlay */}
