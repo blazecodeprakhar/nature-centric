@@ -168,14 +168,14 @@ export default function TestimonialsSection() {
   };
 
   return (
-    <section className="py-16 bg-[#060068]">
+    <section className="py-20 bg-nature-50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-white font-heading">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-playfair mb-3">
             Testimonials
           </h2>
-          <p className="mt-2 text-neutral-200 text-sm">
-            What our customers have to say about us ?
+          <p className="text-gray-600 text-lg">
+            What our customers have to say about us
           </p>
         </div>
         <div
@@ -270,22 +270,21 @@ function TestimonialCard({ text, name, avatar, rating }: TestimonialCardProps) {
     return stars;
   };
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md flex flex-col justify-between min-w-[340px] max-w-[370px] h-[210px] snap-center">
+    <div className="bg-white p-6 rounded-xl shadow-lg flex flex-col justify-between min-w-[340px] max-w-[370px] h-[240px] snap-center hover:shadow-xl transition-shadow duration-300 border border-nature-100">
       <div>
-        <div className="flex items-center mb-2">
+        <div className="flex items-center mb-3">
           <div className="text-amber-400 flex">
             {renderStars()}
           </div>
         </div>
-        <p className="text-neutral-700 text-sm mb-5 line-clamp-4">{text}</p>
+        <p className="text-gray-700 text-sm mb-5 line-clamp-4">{text}</p>
       </div>
-      <div className="flex items-center mt-auto">
-        <div className="w-8 h-8 bg-neutral-300 rounded-full overflow-hidden mr-3">
+      <div className="flex items-center mt-auto pt-3 border-t border-nature-100">
+        <div className="w-10 h-10 bg-nature-100 rounded-full overflow-hidden mr-3 border-2 border-white shadow-sm">
           <img src={avatar} alt={name} className="w-full h-full object-cover" />
         </div>
         <div>
-          <span className="font-semibold text-neutral-800 text-xs">{name}</span>
-
+          <span className="font-semibold text-gray-800 text-sm">{name}</span>
         </div>
       </div>
     </div>
