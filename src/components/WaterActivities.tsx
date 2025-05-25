@@ -10,10 +10,10 @@ import {
 
 // Sample activity images (replace with actual image URLs)
 const activityImages = [
-  "https://images.unsplash.com/photo-1500673922987-e212871fec22?auto=format&fit=crop&w=800&h=600",
-  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&h=600",
-  "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?auto=format&fit=crop&w=800&h=600",
-  "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=800&h=600"
+  "https://images.unsplash.com/photo-1630541657840-e4aef9955ecb?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  "https://cdn.pixabay.com/photo/2014/01/16/13/48/kali-river-246358_1280.jpg",
+  "/images/boating.jpg",
+  "/images/fishing.jpg"
 ];
 
 const activities = [

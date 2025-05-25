@@ -64,6 +64,10 @@ const Index = () => {
           </Suspense>
 
           <Suspense fallback={<LoadingFallback />}>
+            <Birds />
+          </Suspense>
+
+          <Suspense fallback={<LoadingFallback />}>
             <VideoSection />
           </Suspense>
 
