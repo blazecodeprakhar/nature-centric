@@ -104,7 +104,10 @@ const Contact = () => {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">Phone Number</h3>
-                <p className="text-gray-600">+91-9823046162</p>
+                <div className="text-gray-600 space-y-1">
+                  <div>+91-9823046162</div>
+                  <div>+91-9689888333</div>
+                </div>
               </div>
             </div>
             
