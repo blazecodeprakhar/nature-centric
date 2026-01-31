@@ -53,7 +53,7 @@
 //             <address className="not-italic text-gray-400 space-y-3">
 //               <p>Village Balhe, Kundalika River</p>
 //               <p>Maharashtra, India</p>
-//               <p>Email: info@dhootrealty.com</p>
+//               <p>Email: info@gauravdhootdev</p>
 //               <p>Phone: +91 98765 43210</p>
 //             </address>
 //           </div>
@@ -91,7 +91,7 @@ const Footer = () => {
           <div>
             <h3 className="font-playfair text-xl font-semibold mb-4 text-gray-800">About Sukoon River Edge</h3>
             <p className="text-gray-600 mb-4">
-              A peaceful riverside haven offering premium farmland plots in a serene natural setting by Dhoot Realty.
+              A peaceful riverside haven offering premium farmland plots in a serene natural setting by Gaurav Dhoot Developers Pvt. Ltd..
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-green-600 hover:text-green-800 transition-colors">
@@ -138,11 +138,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center">
                 <Phone className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                <span className="text-gray-600">+91-9823046162, +91-9689888333</span>
+                <span className="text-gray-600">+91-9689888333</span>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                <span className="text-gray-600">info@dhootrealty.com</span>
+                <span className="text-gray-600">info@gauravdhootdevelopers.com</span>
               </li>
             </ul>
           </div>
@@ -152,7 +152,7 @@ const Footer = () => {
         
         {/* Copyright */}
         <div className="mt-8 text-center text-gray-600">
-          <p>&copy; {new Date().getFullYear()} Sukoon River Edge by Dhoot Realty. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Sukoon River Edge by Gaurav Dhoot Developers Pvt. Ltd.. All rights reserved.</p>
         </div>
       </div>
     </footer>

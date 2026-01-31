@@ -1,7 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+
+// Default logo (for when not scrolled)
+const defaultLogo = "/lovable-uploads/Dhoot_logo.png";
+// Scrolled logo (for when user scrolls down)
+const scrolledLogo = "/lovable-uploads/Dhoot_logo_scrolled.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,9 +45,9 @@ const Navbar = () => {
       <div className="container mx-auto px-3 py-1 flex justify-between items-center">
         <Link to="/" className="flex items-center p-0 m-0">
           <img
-            src="/lovable-uploads/Dhoot_logo.png"
-            alt="Dhoot Realty"
-            className="h-20 md:h-24 p-0 m-0"
+            src={isScrolled ? scrolledLogo : defaultLogo}
+            alt="Gaurav Dhoot Developers Pvt. Ltd."
+            className={`transition-all duration-300 ${isScrolled ? 'h-16 md:h-16' : 'h-20 md:h-24'} p-0 m-0`}
           />
         </Link>
 

@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { MapPin, Phone, Mail, Send, Leaf } from "lucide-react";
-import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -29,32 +28,40 @@ const Contact = () => {
     setIsLoading(true);
 
     try {
-      // Replace these with your actual EmailJS credentials
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        phone: formData.phone,
-        message: formData.message,
-      };
-
-      await emailjs.send(
-        'service_rx2gx1g', // EmailJS service ID
-        'template_v5wyfum', // EmailJS template ID
-        templateParams,
-        'WS727OFj3x0IuhO97' // EmailJS public key
-      );
-
-      toast.success("Thank you for your message! We'll be in touch soon.");
-      
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "b658a83b-149e-4dd1-b5cd-449deba737dc", // Replace with your Web3Forms access key
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          from_name: "Nature Centric Contact Form",
+          subject: "New Contact Form Submission",
+        }),
       });
+
+      const result = await response.json();
+
+      if (result.success) {
+        toast.success("Thank you for your message! We'll be in touch soon.");
+        
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
+      } else {
+        throw new Error(result.message || "Failed to send message");
+      }
     } catch (error) {
-      console.error('Error sending email:', error);
+      console.error('Error sending message:', error);
       toast.error("Sorry, there was an error sending your message. Please try again.");
     } finally {
       setIsLoading(false);
@@ -105,7 +112,6 @@ const Contact = () => {
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">Phone Number</h3>
                 <div className="text-gray-600 space-y-1">
-                  <div>+91-9823046162</div>
                   <div>+91-9689888333</div>
                 </div>
               </div>
@@ -117,14 +123,20 @@ const Contact = () => {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">Email Address</h3>
-                <p className="text-gray-600">info@dhootrealty.com</p>
+                <p className="text-gray-600">info@gauravdhootdevelopers.com</p>
               </div>
             </div>
           </div>
           
           <div className="lg:col-span-2 bg-white p-8 rounded-lg shadow-lg relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-300 to-green-500"></div>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form 
+              onSubmit={handleSubmit} 
+              className="space-y-6 bg-white p-8 rounded-xl shadow-lg"
+            >
+              <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY" />
+              <input type="hidden" name="subject" value="New Contact Form Submission" />
+              <input type="checkbox" name="botcheck" className="hidden" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">

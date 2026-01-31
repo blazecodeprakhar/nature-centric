@@ -66,7 +66,7 @@ const Hero = () => {
             Sukoon River Edge
           </h1>
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-          Farmland & Villas on the Kundalika River – Starting from only ₹125/sq.ft
+          Farmland & Villas on the Kundalika River – Starting from only ₹150/sq.ft
           </p>
           <Button 
             className="bg-river-600 hover:bg-river-700 text-white px-8 py-6 text-lg rounded-md"

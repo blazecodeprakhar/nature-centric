@@ -26,8 +26,8 @@ const About = () => {
         {/* Hero Content - REPLACED with content from Hero.tsx */}
         <div className="container mx-auto px-4 relative z-10 flex items-center justify-center h-full"> {/* Adjusted for full height */}
           <div className="max-w-4xl text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 font-playfair">
-              Dhoot Realty — Building with Purpose
+            <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-4 font-playfair">
+              Gaurav Dhoot Developers Pvt. Ltd. — Building with Purpose
             </h1>
             {/* <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
               At Dhoot Realty, we create spaces that go beyond walls — places where nature, comfort, and peace come together. 

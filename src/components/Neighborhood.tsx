@@ -8,7 +8,7 @@ const Neighborhood = () => {
             A Neighborhood Shaped by Nature
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed">
-          Dhoot Realty presents Sukoon River Edge, a 64-acre riverside farmland haven where nature, peace, and timeless value come together.
+          Gaurav Dhoot Developers Pvt. Ltd. presents Sukoon River Edge, a 64-acre riverside farmland haven where nature, peace, and timeless value come together.
           Nestled along the tranquil Kundalika River, it’s more than a weekend retreat. It’s your peaceful escape from the chaos.
           </p>
         </div>
